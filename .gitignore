@@ -1,0 +1,64 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+
+# 测试与类型检查缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ---------- Node / 前端 ----------
+node_modules/
+.vite/
+ai_rag/vue/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+
+# ---------- 环境变量与密钥 ----------
+# 注意：前端 .env.development / .env.production 只放接口地址，随仓库提交；
+# 真实密钥一律不放前端，统一在「AI 模型配置」页面写入数据库。
+*.env.local
+.env.*.local
+*.pem
+*.key
+
+# ---------- 编辑器 / 系统 ----------
+.idea/
+.vscode/
+!.vscode/extensions.json
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 运行期产物 ----------
+*.log
+logs/
+tmp/
+temp/
+
+# ---------- 数据库转储 ----------
+# 本项目的 ai_rag.sql 与 ai_rag_vector.sql 是建库脚本 + 示例数据，随仓库提交；
+# 这里只忽略本机自行导出的其它转储文件。
+dump-*.sql
+backup-*.sql
