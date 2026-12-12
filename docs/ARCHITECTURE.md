@@ -96,7 +96,7 @@ Agentic 模式下中间那段换成 `agent_service.run()` 跑 LangGraph 状态�
 
 | 模块 | 职责 | 关键点 |
 | --- | --- | --- |
-| `loader.py` | md/txt/pdf/docx/xlsx 解析，PDF 逐页提取并打 `【第 N 页】` 标记，扫描件走 RapidOCR | 解析结果存入 `knowledge_document.parsed_text`，可回看 |
+| `loader.py` | md/txt/pdf/docx/xlsx 解析，PDF 逐页提取并打 `【第 N 页】` 标记，表格统一转 Markdown，扫描页走 RapidOCR | 解析结果存入 `knowledge_document.parsed_text`，可回看；`has_table` / `has_ocr` 标记回填到文档表 |
 | `splitter.py` | 递归分块、父子分块 | 分隔符从库里读，`\n` 等转义还原；父块不重叠、子块可重叠 |
 | `vector_store.py` | pgvector 读写 | 直接用 psycopg 写 SQL，不用 `langchain-postgres` 的封装（因为需要自定义元数据列）；查询向量必须包 `Vector()` 才有类型上下文 |
 | `retriever.py` | BM25 打分 + RRF 融合 | 中文先 jieba 分词；字母数字连写词额外拆一份；RRF 只用名次 |
